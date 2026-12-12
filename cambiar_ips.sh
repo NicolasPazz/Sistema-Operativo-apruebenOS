@@ -42,7 +42,7 @@ declare -A CAMBIOS
 
 # Objetivos para la validación posterior
 TARGET_MEM=${IP_MEMORIA_NEW:-${!MEM_SET[@]}}
-TARGET_KER=${IP_KERNEL_NEW :-${!KER_SET[@]}}
+TARGET_KER=${IP_KERNEL_NEW:-${!KER_SET[@]}}
 TARGET_LOG=${LOG_LEVEL_NEW:-${!LOG_SET[@]}}
 
 # Aplicar cambios
@@ -99,7 +99,7 @@ elif [[ -n $IP_KERNEL_NEW && ${!KER_SET[@]} != "$IP_KERNEL_NEW" ]]; then
     OK=0
 fi
 # 3) LOG_LEVEL
-if [[ ${#LOG_LEVEL_NEW[@]} -ne 1 ]]; then
+if [[ ${#LOG_SET[@]} -ne 1 ]]; then
     OK=0
 elif [[ -n $LOG_LEVEL_NEW && ${!LOG_SET[@]} != "$LOG_LEVEL_NEW" ]]; then
     OK=0
