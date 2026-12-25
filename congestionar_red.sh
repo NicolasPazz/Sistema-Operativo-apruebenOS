@@ -103,7 +103,7 @@ leer_numero() {
         if [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge "$min" ] && [ "$n" -le "$max" ]; then
             echo "$n"; return 0
         fi
-        echo -e "${RED}❌ Ingresa un valor entre $min y $max${NC}"
+        echo -e "${RED}❌ Ingresa un valor entre $min y $max${NC}" >&2
     done
 }
 
