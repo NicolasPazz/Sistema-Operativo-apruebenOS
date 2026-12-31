@@ -18,11 +18,11 @@ $(SECOND_GOAL):
 
 # /////////////////////// Compilar todos los módulos ///////////////////////
 all:
-	make -C ./utils
-	make -C ./io
-	make -C ./memoria
-	make -C ./cpu
-	make -C ./kernel
+	$(MAKE) -C ./utils
+	$(MAKE) -C ./io
+	$(MAKE) -C ./memoria
+	$(MAKE) -C ./cpu
+	$(MAKE) -C ./kernel
 
 # /////////////////////// Regla para setear LOG_LEVEL en todos los .config ////
 .PHONY: set_log_level
@@ -98,11 +98,11 @@ clean:
 	@echo "Limpiando archivos de dump (.dmp)..."
 	@find . -type f -name "*.dmp" -exec rm -f {} + || true
 	@$(MAKE) clean-logs
-	make clean -C ./utils
-	make clean -C ./io
-	make clean -C ./memoria
-	make clean -C ./cpu
-	make clean -C ./kernel
+	$(MAKE) clean -C ./utils
+	$(MAKE) clean -C ./io
+	$(MAKE) clean -C ./memoria
+	$(MAKE) clean -C ./cpu
+	$(MAKE) clean -C ./kernel
 
 # /////////////////////// Limpiar logs y archivos temporales ///////////////////////
 .PHONY: clean-logs
